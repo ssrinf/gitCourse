@@ -1,0 +1,30 @@
+get <command> -h will show help for each command we are using
+
+PS C:\ssrinformation\2027\mystudy\gitCourse> echo Hello World! > Readme.md  ==> creates a new file
+
+Step 1: 2027\mystudy> git clone https://github.com/ssrinf/gitCourse.git - create a local git clone project
+
+Step 2: \2027\mystudy> cd .\gitCourse\
+mystudy\gitCourse> git remote -v --> display the link to remote repository
+origin  https://github.com/ssrinf/gitCourse.git (fetch)
+origin  https://github.com/ssrinf/gitCourse.git (push)
+
+Change files locally and send file to server --> Use Push
+if you want to retrive remote files to local --> Use Fetch
+
+Step 3: Commits
+
+Step4: Staging
+
+Step 5: branches
+
+Step 6: Checking Status and inputecting commits
+
+Step 7: push and pull
+
+Step 8: undoing the redoing changes
+
+Step 9: merging and conflict resolution
+
+
+
