@@ -13,10 +13,24 @@ Change files locally and send file to server --> Use Push
 if you want to retrive remote files to local --> Use Fetch
 
 Step 3: Commits
+2027\mystudy\gitCourse> git add .  ==> adds all the files we changed to staging area, if you use dot it will take all files or else provide just the filename to be added
+a) First setup who you are committing the file as 
+ git config --global user.email "sajjasrinivasarao@yahoo.com"
+b) 2027\mystudy\gitCourse> git commit -m "Initial commit" ==>just commits all staged files, -m is used to add comments.
+c) git log => shows all the commits in the project and status on the project.
 
-Step4: Staging
+Step4: Staging ==> staging one of more files means marking the files for committing
+git add . (stage all files)
+git add file1.txt file3.txt file5.txt ( adds one or more files for staging, so files can be committed)
+a) 2027\mystudy\gitCourse> echo staged > stagedFile.txt
+2027\mystudy\gitCourse> echo unstaged > unstagedFile.txt
+2027\mystudy\gitCourse> git add stagedFile.txt
+2027\mystudy\gitCourse> git status  ==> Prints repository status, Gives details about committed files, staged and unstaged files.
+2027\mystudy\gitCourse> git reset stagedFile.txt ==> this will remove one or more files from staging.
 
-Step 5: branches
+Step 5: branches => Helps you work on one or more branches at a time.
+a) git branch ==> display all available branches, mostly we will have master branch and if we have other branches, we can merge to marset later on
+b) 2027\mystudy\gitCourse> git  branch featureBranch ==> will create a new branch.  if you git branch it will show all available branches, and * next to branch indicate active branch we are working on
 
 Step 6: Checking Status and inputecting commits
 
