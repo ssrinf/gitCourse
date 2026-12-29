@@ -13,16 +13,66 @@ Change files locally and send file to server --> Use Push
 if you want to retrive remote files to local --> Use Fetch
 
 Step 3: Commits
+2027\mystudy\gitCourse> git add .  ==> adds all the files we changed to staging area, if you use dot it will take all files or else provide just the filename to be added
+a) First setup who you are committing the file as 
+ git config --global user.email "sajjasrinivasarao@yahoo.com"
+b) 2027\mystudy\gitCourse> git commit -m "Initial commit" ==>just commits all staged files, -m is used to add comments.
+c) git log => shows all the commits in the project and status on the project.
 
-Step4: Staging
+Step4: Staging ==> staging one of more files means marking the files for committing
+git add . (stage all files)
+git add file1.txt file3.txt file5.txt ( adds one or more files for staging, so files can be committed)
+a) 2027\mystudy\gitCourse> echo staged > stagedFile.txt
+2027\mystudy\gitCourse> echo unstaged > unstagedFile.txt
+2027\mystudy\gitCourse> git add stagedFile.txt
+2027\mystudy\gitCourse> git status  ==> Prints repository status, Gives details about committed files, staged and unstaged files.
+2027\mystudy\gitCourse> git reset stagedFile.txt ==> this will remove one or more files from staging.
 
-Step 5: branches
+Step 5: branches => Helps you work on one or more branches at a time.
+a) git branch ==> display all available branches, mostly we will have master branch and if we have other branches, we can merge to marset later on
+b) 2027\mystudy\gitCourse> git  branch featureBranch ==> will create a new branch.  if you git branch it will show all available branches, and * next to branch indicate active branch we are working on
+c) \mystudy\gitCourse> git checkout featureBranch ==> switch to featureBranch
+d) >echo feature branch > newFileFeatureBranch.txt
+   git add .
+   git commit -m "Feature Branch Commit"
+   >git log
+e) > git checkout main   => switch to master or main branch
+   > echo main branch > newFileMaster.txt ==> create new file in main branch
+   > git add .
+   > git commit -m "Master branch commit"  ==> staged file will only checkin to the master branch and not feature branch  
 
-Step 6: Checking Status and inputecting commits
+Step 6: Checking Status and inspecting commits
+gitCourse> git log
+commit ec0dd4e178d9e4ffe68826cf90b88479ee5f8eb2 (HEAD -> main)
+> git show ec0dd4e178d9e4ffe68826cf90b88479ee5f8eb2  ==> this show any new file creation or changes for the hash (Gives extensive commit info)
+> git show --name-only dd02843e1e02d642e78b10fbf6eb12264f2aac70  ==> this will only show the filenames (Gives shorthand commit info)
+> git reflog ==> will show all changes happened in all branches with commits (Gives info about all commits on all branches)
 
 Step 7: push and pull
+> git push ==> sends commits to central repository
+> git pull ==> retrives commits from central repository to the local project.
+>git clone https://github.com/ssrinf/gitCourse.git ==> Get a cloned version of the repository from server.  if a repository already exists you will get error
+>git clone https://github.com/ssrinf/gitCourse.git newRepository ==> you can rename the new clone respository with new name newRepository.
+\newRepository>  echo testCommit > testCommit.txt
+\newRepository> git add .
+\newRepository> git commit -m "Test commit"
+newRepository> git push => push file to central repo
+gitCourse> git pull  ==>Pull fill from central repo to a diff project.
 
 Step 8: undoing the redoing changes
+gitCourse> git log
+commit de5aef3df121be03f56543612c50ab426f26fc30 
+gitCourse> git revert de5aef3df121be03f56543612c50ab426f26fc30  ==> use hash of the file you want to revert back. (creates a new commit to undo changes)
+Save the file by typing colon q  (:q and enter)
+gitCourse> git log
+commit ec0dd4e178d9e4ffe68826cf90b88479ee5f8eb2
+Author: Srinivasa Sajja <sajjasrinivasarao@yahoo.com>
+Date:   Mon Dec 28 16:41:54 2026 -0500
+Master branch commit
+gitCourse> git reset ec0dd4e178d9e4ffe68826cf90b88479ee5f8eb2 => use hash of the master branch commit.
+> git log ==> will now only show previous files.
+>git reset --soft <hash> ==>  (removes commits from history keeps changes) 
+>git reset --hard <hash> ==>  (removes commits from history and also removed the changes)
 
 Step 9: merging and conflict resolution
 
